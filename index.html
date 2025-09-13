@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Warung Kopi Big Rudy Euy</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f8f5f2;
+      color: #333;
+    }
+    header {
+      background: #6f4e37;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo img {
+      height: 50px;
+      width: 50px;
+      border-radius: 50%;
+    }
+    .logo h1 {
+      font-size: 20px;
+      margin: 0;
+    }
+    nav a {
+      color: white;
+      margin: 0 10px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+    nav a:hover {
+      color: #ffd700;
+    }
+    section {
+      padding: 40px 20px;
+      text-align: center;
+    }
+    .menu-grid {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .menu-item {
+      background: #fff;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      width: 150px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+    .menu-item:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    .menu-item img {
+      width: 100%;
+      border-radius: 10px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 15px;
+      background: #6f4e37;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #8b5e3c;
+    }
+    footer {
+      background: #6f4e37;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      margin-top: 30px;
+    }
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      max-width: 300px;
+    }
+    .close {
+      float: right;
+      cursor: pointer;
+      font-weight: bold;
+      color: red;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <!-- Ganti "logo.png" sesuai nama file logo kamu -->
+      <img src="images/logo.png" alt="Logo Warkop">
+      <h1>Warung Kopi Big Rudy Euy</h1>
+    </div>
+    <nav>
+      <a href="#menu">Menu</a>
+      <a href="#tentang">Tentang</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+  </header>
+
+  <!-- Menu Section -->
+  <section id="menu">
+    <h2>Menu Andalan</h2>
+    <div class="menu-grid">
+      <div class="menu-item" onclick="showModal('Kopi Hitam')">
+        <img src="images/kopi.jpg" alt="Kopi Hitam">
+        <p>Kopi Hitam</p>
+      </div>
+      <div class="menu-item" onclick="showModal('Cappuccino')">
+        <img src="images/capucino.jpg" alt="Capucino">
+        <p>Cappuccino</p>
+      </div>
+      <div class="menu-item" onclick="showModal('Teh Hangat')">
+        <img src="images/teh.jpg" alt="Teh Hangat">
+        <p>Teh Hangat</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tentang Section -->
+  <section id="tentang">
+    <h2>Tentang Kami</h2>
+    <p>Warung Kopi Big Rudy Euy hadir untuk pecinta kopi sejati. Kami menyajikan minuman hangat
+       dengan suasana santai, cocok untuk nongkrong bareng teman.</p>
+    <button onclick="alert('Terima kasih sudah membaca tentang kami ☕')">Klik Info</button>
+  </section>
+
+  <!-- Kontak Section -->
+  <section id="kontak">
+    <h2>Kontak</h2>
+    <p>Alamat: Jl. Kopi No. 99, Bandung</p>
+    <p>Telp: 0812-3456-7890</p>
+    <p>Email: bigrudy@warkop.com</p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Warung Kopi Big Rudy Euy</p>
+  </footer>
+
+  <!-- Modal -->
+  <div id="menuModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h3 id="modalTitle"></h3>
+      <p>Terima kasih sudah memilih menu ini! Silakan pesan di kasir.</p>
+    </div>
+  </div>
+
+  <script>
+    // Modal interaktif
+    function showModal(menu) {
+      document.getElementById("modalTitle").textContent = menu;
+      document.getElementById("menuModal").style.display = "flex";
+    }
+    function closeModal() {
+      document.getElementById("menuModal").style.display = "none";
+    }
+    // Tutup modal jika klik di luar
+    window.onclick = function(event) {
+      if (event.target == document.getElementById("menuModal")) {
+        closeModal();
+      }
+    }
+  </script>
+</body>
+</html>
